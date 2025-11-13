@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion Store - Trang chủ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background-color: #e3f2fd; color: #333; }
+    header { background: linear-gradient(135deg, #1976d2, #42a5f5, #90caf9); color: white; padding: 1rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+    .header-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: white; display: flex; align-items: center; gap: 0.5rem; }
+    .nav { display: flex; gap: 2rem; list-style: none; }
+    .nav a { color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    .nav a:hover { color: #ffeb3b; }
+
+    /* Hero section */
+    .hero { text-align: center; padding: 4rem 1rem; background: linear-gradient(135deg, #42a5f5, #64b5f6); color: white; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; }
+
+    /* About section */
+    section#about { background: white; padding: 4rem 1rem; margin-top: 3rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    section#about h2 { text-align: center; color: #1976d2; margin-bottom: 1.5rem; font-size: 2rem; }
+    section#about p { max-width: 900px; margin: 0 auto 1rem auto; text-align: center; color: #555; font-size: 1.1rem; }
+
+    footer { background: #1976d2; color: white; text-align: center; padding: 1rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><i class="fas fa-tshirt"></i> Fashion Store</a>
+        <nav class="nav">
+          <a href="index.html">Trang chủ</a>
+          <a href="products.html">Sản phẩm</a>
+          <a href="cart.html">Giỏ hàng</a>
+          <a href="#about">Giới thiệu</a> <!-- ✅ Liên kết nội bộ -->
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Chào mừng đến với Fashion Store</h1>
+    <p>Khám phá phong cách thời trang hiện đại, trẻ trung và năng động</p>
+  </section>
+
+  <!-- About section -->
+  <section id="about">
+    <h2>Giới thiệu về Fashion Store</h2>
+    <p>Fashion Store là thương hiệu thời trang hướng đến phong cách hiện đại, tự tin và năng động.</p>
+    <p>Chúng tôi cung cấp những sản phẩm chất lượng, thiết kế tinh tế với giá cả hợp lý, giúp bạn tỏa sáng mỗi ngày.</p>
+    <p>Tại đây, bạn có thể tìm thấy mọi thứ — từ quần áo, phụ kiện đến giày dép, tất cả đều được lựa chọn kỹ lưỡng để mang lại trải nghiệm tốt nhất cho khách hàng.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Fashion Store | Thiết kế bởi bạn</p>
+  </footer>
+
+</body>
+</html>

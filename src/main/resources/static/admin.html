@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Admin - Fashion Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #e3f2fd;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .admin-header {
+            background: linear-gradient(135deg, #1976d2 0%, #42a5f5 50%, #90caf9 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(25, 118, 210, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Main Content */
+        .admin-main {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding: 2rem 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+            color: #666;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #1976d2;
+            color: white;
+        }
+
+        /* Content Area */
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .content-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .header-actions .form-control {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-shipped {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-delivered {
+            background: #c3e6cb;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #1976d2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #42a5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1976d2 0%, #42a5f5 50%, #90caf9 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1e3a8a;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border: none;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            background: #1976d2;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-main {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-tshirt"></i> Fashion Store Admin
+                </a>
+                <div class="user-info">
+                    <span id="userName">Admin</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="admin-main">
+            <!-- Sidebar -->
+            <nav class="sidebar">
+                <h3>Quản lý</h3>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Tổng quan
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="products">
+                        <i class="fas fa-box"></i> Sản phẩm
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="orders">
+                        <i class="fas fa-shopping-cart"></i> Đơn hàng
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="users">
+                        <i class="fas fa-users"></i> Người dùng
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="banners">
+                        <i class="fas fa-image"></i> Quản lý Banner
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="menus">
+                        <i class="fas fa-bars"></i> Quản lý Menu
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-section="categories">
+                        <i class="fas fa-list"></i> Quản lý Danh mục
+                    </a></li>
+                </ul>
+            </nav>
+
+            <!-- Content -->
+            <main class="content">
+                <div id="alert" class="alert"></div>
+
+                <!-- Dashboard Section -->
+                 <section class="statistics"></section>
+                <section id="dashboard-section" class="content-section">
+                    <div class="content-header">
+                        <h2>Tổng quan hệ thống</h2>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Tổng sản phẩm</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Tổng người dùng</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Tổng đơn hàng</p>
+                        </div>
+                       
+                    </div>
+                </section>
+                
+
+                <!-- Products Section -->
+                <section id="products-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h2>Quản lý sản phẩm</h2>
+                        <button class="btn btn-primary" onclick="openProductModal()">
+                            <i class="fas fa-plus"></i> Thêm sản phẩm
+                        </button>
+                    </div>
+                    
+                    <div id="products-container">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Đang tải sản phẩm...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h2>Quản lý đơn hàng</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="loadOrders()">
+                                <i class="fas fa-refresh"></i> Tải lại
+                            </button>
+                            <select id="statusFilter" onchange="filterOrders()" class="form-control">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="PENDING">Chờ xử lý</option>
+                                <option value="CONFIRMED">Đã xác nhận</option>
+                                <option value="SHIPPED">Đã giao hàng</option>
+                                <option value="DELIVERED">Đã giao</option>
+                                <option value="CANCELLED">Đã hủy</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="orders-container">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Đang tải đơn hàng...</p>
+                        </div>
+                    </div>
+                    <div id="orders-container" class="mt-4">
+        
+</div>
+
+                </section>
+
+                <!-- Users Section -->
+                <section id="users-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h2>Quản lý người dùng</h2>
+                        <button class="btn btn-primary" onclick="loadUsers()">
+                            <i class="fas fa-refresh"></i> Tải lại
+                        </button>
+                    </div>
+                    
+                    <div id="users-container">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Đang tải người dùng...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Banners Section -->
+                <section id="banners-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h2>Quản lý Banner</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-success" onclick="createSampleBanners()">
+                                <i class="fas fa-magic"></i> Tạo Banner Mẫu
+                            </button>
+                            <button class="btn btn-primary" onclick="openBannerModal()">
+                                <i class="fas fa-plus"></i> Thêm Banner
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="banners-container">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Hình ảnh</th>
+                                        <th>Tiêu đề</th>
+                                        <th>Mô tả</th>
+                                        <th>Liên kết</th>
+                                        <th>Vị trí</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="banners-table-body">
+                                    <!-- Banner rows will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories Section -->
+                <section id="categories-section" class="content-section" style="display:none;">
+                    <div class="content-header">
+                        <h2>Quản lý danh mục</h2>
+                        <button class="btn btn-primary" onclick="openCategoryForm()">
+                            <i class="fas fa-plus"></i> Thêm danh mục
+                        </button>
+                    </div>
+                    <div id="categories-container">
+                        <div class="loading"><div class="spinner"></div><p>Đang tải danh mục...</p></div>
+                    </div>
+                </section>
+
+                <!-- Menus Section -->
+                <section id="menus-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h2>Quản lý Menu</h2>
+                        <button class="btn btn-primary" onclick="openMenuModal()">
+                            <i class="fas fa-plus"></i> Thêm Menu
+                        </button>
+                    </div>
+                    
+                    <div id="menus-container">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Hình ảnh</th>
+                                        <th>Tên menu</th>
+                                        <th>Mô tả</th>
+                                        <th>URL</th>
+                                        <th>Icon</th>
+                                        <th>Vị trí</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="menus-table-body">
+                                    <!-- Menu rows will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Banner Modal -->
+    <div id="bannerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="bannerModalTitle">Thêm Banner</h3>
+                <span class="close" onclick="closeBannerModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bannerForm">
+                    <input type="hidden" id="bannerId">
+                    <div class="form-group">
+                        <label for="bannerTitle">Tiêu đề *</label>
+                        <input type="text" id="bannerTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bannerDescription">Mô tả</label>
+                        <textarea id="bannerDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="bannerImageUrl">URL hình ảnh</label>
+                        <input type="url" id="bannerImageUrl" class="form-control" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="bannerImageFile">Hoặc tải lên hình ảnh</label>
+                        <input type="file" id="bannerImageFile" class="form-control" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="bannerLinkUrl">Liên kết</label>
+                        <input type="url" id="bannerLinkUrl" class="form-control" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="bannerPosition">Vị trí hiển thị</label>
+                        <input type="number" id="bannerPosition" class="form-control" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="bannerIsActive" checked> Hoạt động
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeBannerModal()">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveBanner()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Modal -->
+    <div id="menuModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="menuModalTitle">Thêm Menu</h3>
+                <span class="close" onclick="closeMenuModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="menuForm">
+                    <input type="hidden" id="menuId">
+                    <div class="form-group">
+                        <label for="menuName">Tên menu *</label>
+                        <input type="text" id="menuName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="menuDescription">Mô tả</label>
+                        <textarea id="menuDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="menuUrl">URL *</label>
+                        <input type="text" id="menuUrl" class="form-control" placeholder="/products" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="menuIcon">Icon (Font Awesome)</label>
+                        <input type="text" id="menuIcon" class="form-control" placeholder="fas fa-home">
+                    </div>
+                    <div class="form-group">
+                        <label for="menuImageUrl">URL hình ảnh</label>
+                        <input type="url" id="menuImageUrl" class="form-control" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="menuImageFile">Hoặc tải lên hình ảnh</label>
+                        <input type="file" id="menuImageFile" class="form-control" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="menuPosition">Vị trí hiển thị</label>
+                        <input type="number" id="menuPosition" class="form-control" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="menuParent">Menu cha</label>
+                        <select id="menuParent" class="form-control">
+                            <option value="">Không có</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="menuIsActive" checked> Hoạt động
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeMenuModal()">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveMenu()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm sản phẩm mới</h3>
+                <span class="close" onclick="closeProductModal()">&times;</span>
+            </div>
+            
+            <form id="productForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productName">Tên sản phẩm</label>
+                        <input type="text" id="productName" name="productName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Giá gốc</label>
+                        <input type="number" id="productPrice" name="price" class="form-control" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="specialPrice">Giá khuyến mãi</label>
+                        <input type="number" id="specialPrice" name="specialPrice" class="form-control" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="discount">Giảm giá (%)</label>
+                        <input type="number" id="discount" name="discount" class="form-control" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantity">Số lượng</label>
+                        <input type="number" id="quantity" name="quantity" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryId">ID Danh mục</label>
+                        <input type="number" id="categoryId" name="categoryId" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription">Mô tả</label>
+                    <textarea id="productDescription" name="description" class="form-control" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage">Hình ảnh sản phẩm</label>
+                    <input type="file" id="productImage" name="image" class="form-control" accept="image/*" onchange="previewImage(this)">
+                    <div id="imagePreview" style="margin-top: 10px; display: none;">
+                        <img id="previewImg" style="max-width: 200px; max-height: 200px; border-radius: 8px; border: 2px solid #e1e5e9;">
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-warning" onclick="closeProductModal()">Hủy</button>
+                    <button type="submit" class="btn btn-success" id="submitBtn">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentProductId = null;
+
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(user);
+            document.getElementById('userName').textContent = currentUser.firstName + ' ' + currentUser.lastName;
+            
+            loadDashboard();
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Update active state
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show corresponding section
+                const section = link.dataset.section;
+                document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+                document.getElementById(section + '-section').style.display = 'block';
+                
+                // Load data for specific sections
+                if (section === 'orders') {
+                    loadOrders();
+                }
+                
+                // Load section data
+                switch(section) {
+                    case 'dashboard':
+                        loadDashboard();
+                        // Also refresh dashboard stats when switching to dashboard
+                        refreshDashboard();
+                        break;
+                    case 'products':
+                        loadProducts();
+                        break;
+                    case 'orders':
+                        loadOrders();
+                        break;
+                    case 'users':
+                        loadUsers();
+                        break;
+                    case 'banners':
+                        loadBanners();
+                        break;
+                    case 'menus':
+                        loadMenus();
+                        break;
+                    case 'categories':
+                        loadCategories();
+                        break;
+                }
+            });
+        });
+
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('alert');
+            alertDiv.textContent = message;
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+     async function loadTotalOrders() {
+    try {
+        const res = await fetch("http://localhost:8080/api/orders/count");
+        const total = await res.json();
+        // Sửa dòng này:
+        document.getElementById("totalOrders").innerText = total.count || 0;
+    } catch (err) {
+        console.error("Lỗi khi tải tổng đơn hàng:", err);
+    }
+}
+document.addEventListener("DOMContentLoaded", loadTotalOrders);
+// ...existing code...
+        // Dashboard
+        async function loadDashboard() {
+            try {
+                // Try to get stats from database first
+                try {
+                    const statsRes = await fetch('/api/database/stats');
+                    const statsData = await statsRes.json();
+                    
+                    if (statsData.status === 'success') {
+                        document.getElementById('totalProducts').textContent = statsData.totalProducts || 0;
+                        document.getElementById('totalUsers').textContent = statsData.totalUsers || 0;
+                        document.getElementById('totalOrders').textContent = statsData.totalOrders || 0;
+                        if (document.getElementById('totalRevenue')) {
+                            document.getElementById('totalRevenue').textContent = formatPrice(statsData.totalRevenue || 0);
+                        }
+                        return;
+                    }
+                } catch (dbError) {
+                    console.log('Database stats not available, using fallback');
+                }
+                
+                // Fallback to individual API calls
+                const [productsRes, usersRes, ordersRes] = await Promise.all([
+                    fetch('/api/products'),
+                    fetch('/api/test/users'),
+                    fetch('/api/orders')
+                ]);
+                
+                const productsData = await productsRes.json();
+                const usersData = await usersRes.json();
+                const ordersData = await ordersRes.json();
+                
+                document.getElementById('totalProducts').textContent = productsData.count || 0;
+                document.getElementById('totalUsers').textContent = usersData.data ? usersData.data.length : 0;
+                document.getElementById('totalOrders').textContent = ordersData.count || 0;
+                if (document.getElementById('totalRevenue')) {
+                    // Best-effort fallback: sum totalAmount if orders list returned
+                    const list = Array.isArray(ordersData) ? ordersData : (ordersData.data || []);
+                    const revenue = list.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+                    document.getElementById('totalRevenue').textContent = formatPrice(revenue);
+                }
+            } catch (error) {
+                showAlert('Lỗi tải dữ liệu: ' + error.message, 'error');
+            }
+        }
+
+        // Products
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    displayProducts(data.data);
+                } else {
+                    showAlert('Lỗi tải sản phẩm: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function displayProducts(products) {
+            const container = document.getElementById('products-container');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<p>Chưa có sản phẩm nào</p>';
+                return;
+            }
+
+            const productsHTML = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hình ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Giá</th>
+                                <th>Giá KM</th>
+                                <th>Số lượng</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${products.map(product => `
+                                <tr>
+                                    <td>${product.productId}</td>
+                                    <td>
+                                        ${product.image ? 
+                                            `<img src="${product.image}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd;">` : 
+                                            '<div style="width: 50px; height: 50px; background: #f0f0f0; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #999;"><i class="fas fa-image"></i></div>'
+                                        }
+                                    </td>
+                                    <td>${product.productName}</td>
+                                    <td>${formatPrice(product.price)}</td>
+                                    <td>${formatPrice(product.specialPrice)}</td>
+                                    <td>${product.quantity}</td>
+                                    <td>
+                                        <button class="btn btn-warning" onclick="editProduct(${product.productId})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger" onclick="deleteProduct(${product.productId})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            container.innerHTML = productsHTML;
+        }
+
+       function formatPrice(price) {
+        if (!price || isNaN(price)) return '0 ₫';
+        return new Intl.NumberFormat('vi-VN', {
+            style: 'currency',
+            currency: 'VND'
+        }).format(price);
+    }
+        // Categories
+        let currentCategoryId = null;
+
+        async function loadCategories() {
+            try {
+                const res = await fetch('/api/categories');
+                const data = await res.json();
+                displayCategories(Array.isArray(data) ? data : (data.data || []));
+            } catch (e) {
+                document.getElementById('categories-container').innerHTML = '<p>Lỗi tải danh mục</p>';
+            }
+        }
+
+        function displayCategories(categories) {
+            const container = document.getElementById('categories-container');
+            if (!categories.length) {
+                container.innerHTML = '<p>Chưa có danh mục</p>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="table-container">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Tên danh mục</th>
+                        <th>Hoạt động</th>
+                        <th>Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${categories.map(c => `
+                        <tr>
+                          <td>${c.id}</td>
+                          <td>${c.name || ''}</td>
+                          <td><span class="badge ${c.isActive ? 'badge-info' : ''}">${c.isActive ? 'Đang bật' : 'Tắt'}</span></td>
+                          <td>
+                            <button class="btn btn-warning" onclick="editCategory(${c.id}, '${c.name || ''}', ${c.isActive ? true : false})"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-danger" onclick="deleteCategory(${c.id})"><i class="fas fa-trash"></i></button>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>`;
+        }
+
+        function openCategoryForm() {
+            const name = prompt('Tên danh mục:');
+            if (!name) return;
+            saveCategory({ name, isActive: true });
+        }
+
+        function editCategory(id, name, isActive) {
+            const newName = prompt('Sửa tên danh mục:', name);
+            if (!newName) return;
+            saveCategory({ id, name: newName, isActive });
+        }
+
+        async function saveCategory(category) {
+            try {
+                const method = category.id ? 'PUT' : 'POST';
+                const url = category.id ? `/api/categories/${category.id}` : '/api/categories';
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(category)
+                });
+                await res.json().catch(()=>({}));
+                loadCategories();
+                showAlert('Lưu danh mục thành công', 'success');
+            } catch (e) {
+                showAlert('Lỗi lưu danh mục', 'error');
+            }
+        }
+
+        async function deleteCategory(id) {
+            if (!confirm('Xóa danh mục này?')) return;
+            try {
+                await fetch(`/api/categories/${id}`, { method: 'DELETE' });
+                loadCategories();
+                showAlert('Đã xóa danh mục', 'success');
+            } catch (e) {
+                showAlert('Lỗi xóa danh mục', 'error');
+            }
+        }
+
+        // Product Modal
+        function openProductModal(productId = null) {
+            currentProductId = productId;
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('modalTitle');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (productId) {
+                title.textContent = 'Chỉnh sửa sản phẩm';
+                submitBtn.textContent = 'Cập nhật';
+                // Load product data
+                loadProductData(productId);
+            } else {
+                title.textContent = 'Thêm sản phẩm mới';
+                submitBtn.textContent = 'Lưu';
+                document.getElementById('productForm').reset();
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+            currentProductId = null;
+            // Reset form and preview
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+        }
+
+        async function loadProductData(productId) {
+            try {
+                const response = await fetch(`/api/products/${productId}`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const product = data.data;
+                    document.getElementById('productName').value = product.productName || '';
+                    document.getElementById('productPrice').value = product.price || '';
+                    document.getElementById('specialPrice').value = product.specialPrice || '';
+                    document.getElementById('discount').value = product.discount || '';
+                    document.getElementById('quantity').value = product.quantity || '';
+                    document.getElementById('categoryId').value = product.categoryId || '';
+                    document.getElementById('productDescription').value = product.description || '';
+                    
+                    // Show current image if exists
+                    if (product.image) {
+                        const preview = document.getElementById('imagePreview');
+                        const previewImg = document.getElementById('previewImg');
+                        previewImg.src = product.image;
+                        preview.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                showAlert('Lỗi tải dữ liệu sản phẩm: ' + error.message, 'error');
+            }
+        }
+
+        // Image preview function
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Product Form
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const imageFile = document.getElementById('productImage').files[0];
+            
+            // If there's an image file, upload it first
+            let imageUrl = '';
+            if (imageFile) {
+                try {
+                    const uploadFormData = new FormData();
+                    uploadFormData.append('file', imageFile);
+                    
+                    const uploadResponse = await fetch('/api/upload', {
+                        method: 'POST',
+                        body: uploadFormData
+                    });
+                    
+                    const uploadData = await uploadResponse.json();
+                    if (uploadData.status === 'success') {
+                        imageUrl = uploadData.data.url;
+                    } else {
+                        showAlert('Lỗi upload hình ảnh: ' + uploadData.message, 'error');
+                        return;
+                    }
+                } catch (error) {
+                    showAlert('Lỗi upload hình ảnh: ' + error.message, 'error');
+                    return;
+                }
+            }
+            
+            // Prepare product data
+            const productData = {
+                productName: formData.get('productName'),
+                price: parseFloat(formData.get('price')),
+                specialPrice: parseFloat(formData.get('specialPrice')),
+                discount: parseFloat(formData.get('discount')),
+                quantity: parseInt(formData.get('quantity')),
+                categoryId: formData.get('categoryId') ? parseInt(formData.get('categoryId')) : null,
+                description: formData.get('description'),
+                image: imageUrl
+            };
+            
+            try {
+                const url = currentProductId ? `/api/products/${currentProductId}` : '/api/products';
+                const method = currentProductId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(productData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    showAlert(currentProductId ? 'Cập nhật sản phẩm thành công!' : 'Thêm sản phẩm thành công!', 'success');
+                    closeProductModal();
+                    loadProducts();
+                } else {
+                    showAlert(data.message || 'Có lỗi xảy ra', 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi: ' + error.message, 'error');
+            }
+        });
+
+        async function editProduct(productId) {
+            openProductModal(productId);
+        }
+
+        async function deleteProduct(productId) {
+            if (!confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/products/${productId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    showAlert('Xóa sản phẩm thành công!', 'success');
+                    loadProducts();
+                } else {
+                    showAlert(data.message || 'Có lỗi xảy ra', 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi: ' + error.message, 'error');
+            }
+        }
+
+        // Other sections (placeholder)
+         async function loadOrders() {
+        try {
+            const response = await fetch("http://localhost:8080/api/orders"); // ✅ Đổi URL theo API của bạn
+            const orders = await response.json();
+
+            const tbody = document.getElementById("ordersTable");
+            tbody.innerHTML = "";
+
+            orders.forEach(order => {
+                const row = `
+                    <tr>
+                        <td>${order.orderId}</td>
+                        <td>${order.customerName}</td>
+                        <td>${formatPrice(order.totalAmount)}</td>
+                        <td>${order.status}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        } catch (error) {
+            document.getElementById('orders-container').innerHTML = `<p class="text-danger">Lỗi khi tải đơn hàng!</p>`;
+            console.error("Lỗi khi tải đơn hàng:", error);
+        }
+    }
+
+    // Tự động tải khi mở trang
+    window.onload = loadOrders;
+
+        // Users Management
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/test/users');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    displayUsers(data.data);
+                } else {
+                    showAlert('Lỗi tải người dùng: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function displayUsers(users) {
+            const container = document.getElementById('users-container');
+            
+            if (users.length === 0) {
+                container.innerHTML = '<p>Chưa có người dùng nào</p>';
+                return;
+            }
+
+            const usersHTML = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Họ tên</th>
+                                <th>Email</th>
+                                <th>Số điện thoại</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${users.map(user => `
+                                <tr>
+                                    <td>${user.userId}</td>
+                                    <td>${user.firstName} ${user.lastName}</td>
+                                    <td>${user.email}</td>
+                                    <td>${user.mobileNumber || 'N/A'}</td>
+                                    <td>
+                                        <button class="btn btn-warning" onclick="editUser(${user.userId})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger" onclick="deleteUser(${user.userId})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            container.innerHTML = usersHTML;
+        }
+
+        function editUser(userId) {
+            alert('Chức năng chỉnh sửa người dùng đang được phát triển');
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Bạn có chắc chắn muốn xóa người dùng này?')) {
+                alert('Chức năng xóa người dùng đang được phát triển');
+            }
+        }
+
+        // Banners Management
+        async function loadBanners() {
+            try {
+                const response = await fetch('/api/banners');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    allBanners = data.data;
+                    displayBanners(data.data);
+                } else {
+                    showAlert('Lỗi tải banner: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        // Create sample banners for fashion store
+        async function createSampleBanners() {
+            const sampleBanners = [
+                {
+                    title: "Bộ sưu tập mùa hè 2024",
+                    description: "Khám phá những mẫu quần áo mùa hè mới nhất với chất liệu thoáng mát",
+                    imageUrl: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=400&fit=crop",
+                    linkUrl: "/products",
+                    position: 1,
+                    isActive: true
+                },
+                {
+                    title: "Giảm giá 50% - Áo thun nam nữ",
+                    description: "Ưu đãi đặc biệt cho bộ sưu tập áo thun với nhiều màu sắc đa dạng",
+                    imageUrl: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=400&fit=crop",
+                    linkUrl: "/products",
+                    position: 2,
+                    isActive: true
+                },
+                {
+                    title: "Thời trang công sở",
+                    description: "Những bộ trang phục lịch sự, chuyên nghiệp cho môi trường công sở",
+                    imageUrl: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&h=400&fit=crop",
+                    linkUrl: "/products",
+                    position: 3,
+                    isActive: true
+                }
+            ];
+
+            try {
+                for (const banner of sampleBanners) {
+                    await fetch('/api/banners', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(banner)
+                    });
+                }
+                showAlert('Đã tạo banner mẫu thành công!', 'success');
+                loadBanners();
+            } catch (error) {
+                showAlert('Lỗi tạo banner mẫu: ' + error.message, 'error');
+            }
+        }
+
+        function displayBanners(banners) {
+            const tbody = document.getElementById('banners-table-body');
+            
+            if (banners.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">Chưa có banner nào</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = banners.map(banner => `
+                <tr>
+                    <td>${banner.bannerId}</td>
+                    <td>
+                        ${banner.imageUrl ? 
+                            `<img src="${banner.imageUrl}" style="width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid #ddd; cursor: pointer;" onclick="window.open('${banner.imageUrl}', '_blank')" title="Xem hình ảnh gốc">` : 
+                            '<div style="width: 120px; height: 80px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #999;"><i class="fas fa-image"></i></div>'
+                        }
+                    </td>
+                    <td><strong>${banner.title}</strong></td>
+                    <td style="max-width: 200px; word-wrap: break-word;">${banner.description || 'N/A'}</td>
+                    <td style="max-width: 150px; word-wrap: break-word;">${banner.linkUrl || 'N/A'}</td>
+                    <td><span class="badge badge-info">${banner.position || 'N/A'}</span></td>
+                    <td>
+                        <span class="status-badge ${banner.isActive ? 'status-confirmed' : 'status-cancelled'}">
+                            ${banner.isActive ? 'Hoạt động' : 'Tạm dừng'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editBanner(${banner.bannerId})" title="Sửa">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteBanner(${banner.bannerId})" title="Xóa">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        let allBanners = [];
+        let allMenus = [];
+
+        function openBannerModal(bannerId = null) {
+            const modal = document.getElementById('bannerModal');
+            const title = document.getElementById('bannerModalTitle');
+            const form = document.getElementById('bannerForm');
+            
+            if (bannerId) {
+                title.textContent = 'Sửa Banner';
+                const banner = allBanners.find(b => b.bannerId === bannerId);
+                if (banner) {
+                    document.getElementById('bannerId').value = banner.bannerId;
+                    document.getElementById('bannerTitle').value = banner.title;
+                    document.getElementById('bannerDescription').value = banner.description || '';
+                    document.getElementById('bannerImageUrl').value = banner.imageUrl || '';
+                    document.getElementById('bannerLinkUrl').value = banner.linkUrl || '';
+                    document.getElementById('bannerPosition').value = banner.position || 0;
+                    document.getElementById('bannerIsActive').checked = banner.isActive;
+                }
+            } else {
+                title.textContent = 'Thêm Banner';
+                form.reset();
+                document.getElementById('bannerId').value = '';
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        function closeBannerModal() {
+            document.getElementById('bannerModal').style.display = 'none';
+        }
+
+        function saveBanner() {
+            const formData = new FormData();
+            const bannerId = document.getElementById('bannerId').value;
+            const title = document.getElementById('bannerTitle').value;
+            const description = document.getElementById('bannerDescription').value;
+            const imageUrl = document.getElementById('bannerImageUrl').value;
+            const linkUrl = document.getElementById('bannerLinkUrl').value;
+            const position = parseInt(document.getElementById('bannerPosition').value);
+            const isActive = document.getElementById('bannerIsActive').checked;
+            const imageFile = document.getElementById('bannerImageFile').files[0];
+
+            if (!title.trim()) {
+                showAlert('Vui lòng nhập tiêu đề banner', 'error');
+                return;
+            }
+
+            const bannerData = {
+                title: title,
+                description: description,
+                imageUrl: imageUrl,
+                linkUrl: linkUrl,
+                position: position,
+                isActive: isActive
+            };
+
+            if (bannerId) {
+                // Update existing banner
+                updateBanner(bannerId, bannerData);
+            } else {
+                // Create new banner
+                createBanner(bannerData);
+            }
+        }
+
+        async function createBanner(bannerData) {
+            try {
+                const response = await fetch('/api/banners', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(bannerData)
+                });
+                
+                const result = await response.json();
+                if (result.status === 'success') {
+                    showAlert('Tạo banner thành công!', 'success');
+                    closeBannerModal();
+                    loadBanners();
+                } else {
+                    showAlert('Lỗi: ' + result.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        async function updateBanner(bannerId, bannerData) {
+            try {
+                const response = await fetch(`/api/banners/${bannerId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(bannerData)
+                });
+                
+                const result = await response.json();
+                if (result.status === 'success') {
+                    showAlert('Cập nhật banner thành công!', 'success');
+                    closeBannerModal();
+                    loadBanners();
+                } else {
+                    showAlert('Lỗi: ' + result.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function editBanner(bannerId) {
+            openBannerModal(bannerId);
+        }
+
+        async function deleteBanner(bannerId) {
+            if (confirm('Bạn có chắc chắn muốn xóa banner này?')) {
+                try {
+                    const response = await fetch(`/api/banners/${bannerId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        showAlert('Xóa banner thành công!', 'success');
+                        loadBanners();
+                    } else {
+                        showAlert('Lỗi: ' + result.message, 'error');
+                    }
+                } catch (error) {
+                    showAlert('Lỗi kết nối: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // Menus Management
+        async function loadMenus() {
+            try {
+                const response = await fetch('/api/menus');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    allMenus = data.data;
+                    displayMenus(data.data);
+                    loadMenuParentOptions();
+                } else {
+                    showAlert('Lỗi tải menu: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function loadMenuParentOptions() {
+            const select = document.getElementById('menuParent');
+            select.innerHTML = '<option value="">Không có</option>';
+            
+            allMenus.forEach(menu => {
+                const option = document.createElement('option');
+                option.value = menu.menuId;
+                option.textContent = menu.name;
+                select.appendChild(option);
+            });
+        }
+
+        function displayMenus(menus) {
+            const tbody = document.getElementById('menus-table-body');
+            
+            if (menus.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">Chưa có menu nào</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = menus.map(menu => `
+                <tr>
+                    <td>${menu.menuId}</td>
+                    <td>
+                        ${menu.imageUrl ? 
+                            `<img src="${menu.imageUrl}" style="width: 80px; height: 50px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd;">` : 
+                            '<div style="width: 80px; height: 50px; background: #f0f0f0; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #999;"><i class="fas fa-image"></i></div>'
+                        }
+                    </td>
+                    <td>${menu.name}</td>
+                    <td>${menu.description || 'N/A'}</td>
+                    <td>${menu.url || 'N/A'}</td>
+                    <td>${menu.icon ? `<i class="${menu.icon}"></i>` : 'N/A'}</td>
+                    <td>${menu.position || 'N/A'}</td>
+                    <td>
+                        <span class="status-badge ${menu.isActive ? 'status-confirmed' : 'status-cancelled'}">
+                            ${menu.isActive ? 'Hoạt động' : 'Tạm dừng'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editMenu(${menu.menuId})" title="Sửa">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteMenu(${menu.menuId})" title="Xóa">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openMenuModal(menuId = null) {
+            const modal = document.getElementById('menuModal');
+            const title = document.getElementById('menuModalTitle');
+            const form = document.getElementById('menuForm');
+            
+            if (menuId) {
+                title.textContent = 'Sửa Menu';
+                const menu = allMenus.find(m => m.menuId === menuId);
+                if (menu) {
+                    document.getElementById('menuId').value = menu.menuId;
+                    document.getElementById('menuName').value = menu.name;
+                    document.getElementById('menuDescription').value = menu.description || '';
+                    document.getElementById('menuUrl').value = menu.url || '';
+                    document.getElementById('menuIcon').value = menu.icon || '';
+                    document.getElementById('menuImageUrl').value = menu.imageUrl || '';
+                    document.getElementById('menuPosition').value = menu.position || 0;
+                    document.getElementById('menuParent').value = menu.parentId || '';
+                    document.getElementById('menuIsActive').checked = menu.isActive;
+                }
+            } else {
+                title.textContent = 'Thêm Menu';
+                form.reset();
+                document.getElementById('menuId').value = '';
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        function closeMenuModal() {
+            document.getElementById('menuModal').style.display = 'none';
+        }
+
+        function saveMenu() {
+            const menuId = document.getElementById('menuId').value;
+            const name = document.getElementById('menuName').value;
+            const description = document.getElementById('menuDescription').value;
+            const url = document.getElementById('menuUrl').value;
+            const icon = document.getElementById('menuIcon').value;
+            const imageUrl = document.getElementById('menuImageUrl').value;
+            const position = parseInt(document.getElementById('menuPosition').value);
+            const parentId = document.getElementById('menuParent').value;
+            const isActive = document.getElementById('menuIsActive').checked;
+
+            if (!name.trim() || !url.trim()) {
+                showAlert('Vui lòng nhập tên menu và URL', 'error');
+                return;
+            }
+
+            const menuData = {
+                name: name,
+                description: description,
+                url: url,
+                icon: icon,
+                imageUrl: imageUrl,
+                position: position,
+                parentId: parentId ? parseInt(parentId) : null,
+                isActive: isActive
+            };
+
+            if (menuId) {
+                // Update existing menu
+                updateMenu(menuId, menuData);
+            } else {
+                // Create new menu
+                createMenu(menuData);
+            }
+        }
+
+        async function createMenu(menuData) {
+            try {
+                const response = await fetch('/api/menus', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(menuData)
+                });
+                
+                const result = await response.json();
+                if (result.status === 'success') {
+                    showAlert('Tạo menu thành công!', 'success');
+                    closeMenuModal();
+                    loadMenus();
+                } else {
+                    showAlert('Lỗi: ' + result.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        async function updateMenu(menuId, menuData) {
+            try {
+                const response = await fetch(`/api/menus/${menuId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(menuData)
+                });
+                
+                const result = await response.json();
+                if (result.status === 'success') {
+                    showAlert('Cập nhật menu thành công!', 'success');
+                    closeMenuModal();
+                    loadMenus();
+                } else {
+                    showAlert('Lỗi: ' + result.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function editMenu(menuId) {
+            openMenuModal(menuId);
+        }
+
+        async function deleteMenu(menuId) {
+            if (confirm('Bạn có chắc chắn muốn xóa menu này?')) {
+                try {
+                    const response = await fetch(`/api/menus/${menuId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        showAlert('Xóa menu thành công!', 'success');
+                        loadMenus();
+                    } else {
+                        showAlert('Lỗi: ' + result.message, 'error');
+                    }
+                } catch (error) {
+                    showAlert('Lỗi kết nối: ' + error.message, 'error');
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+        
+        // Function to refresh dashboard stats
+        async function refreshDashboard() {
+            try {
+                // Try to get stats from database first
+                try {
+                    const statsRes = await fetch('/api/database/stats');
+                    const statsData = await statsRes.json();
+                    
+                    if (statsData.status === 'success') {
+                        document.getElementById('totalProducts').textContent = statsData.totalProducts || 0;
+                        document.getElementById('totalUsers').textContent = statsData.totalUsers || 0;
+                        document.getElementById('totalOrders').textContent = statsData.totalOrders || 0;
+                        if (document.getElementById('totalRevenue')) {
+                            document.getElementById('totalRevenue').textContent = formatPrice(statsData.totalRevenue || 0);
+                        }
+                        return;
+                    }
+                } catch (dbError) {
+                    console.log('Database stats not available, using fallback');
+                }
+                
+                // Fallback to individual API calls
+                const [productsRes, usersRes, ordersRes] = await Promise.all([
+                    fetch('/api/products'),
+                    fetch('/api/test/users'),
+                    fetch('/api/orders')
+                ]);
+                
+                const productsData = await productsRes.json();
+                const usersData = await usersRes.json();
+                const ordersData = await ordersRes.json();
+                
+                document.getElementById('totalProducts').textContent = productsData.count || 0;
+                document.getElementById('totalUsers').textContent = usersData.data ? usersData.data.length : 0;
+                document.getElementById('totalOrders').textContent = ordersData.count || 0;
+                if (document.getElementById('totalRevenue')) {
+                    const list = Array.isArray(ordersData) ? ordersData : (ordersData.data || []);
+                    const revenue = list.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+                    document.getElementById('totalRevenue').textContent = formatPrice(revenue);
+                }
+            } catch (error) {
+                console.error('Error refreshing dashboard:', error);
+            }
+        }
+
+        // Orders Management
+        let allOrders = [];
+        let filteredOrders = [];
+
+        async function loadOrders() {
+            try {
+                console.log('Loading orders...');
+                
+                // Try to load from database first
+                try {
+                    const response = await fetch('/api/orders');
+                    const data = await response.json();
+                    
+                    if (data.status === 'success' && data.data && data.data.length > 0) {
+                        console.log('Loaded orders from database:', data.data);
+                        allOrders = data.data;
+                        filteredOrders = [...allOrders];
+                        displayOrders();
+                        
+                        // Update dashboard with current order count
+                        document.getElementById('totalOrders').textContent = data.count || allOrders.length;
+                        return;
+                    }
+                } catch (dbError) {
+                    console.log('Database not available, loading from localStorage');
+                }
+                
+                // Fallback to localStorage
+                const ordersFromStorage = JSON.parse(localStorage.getItem('orders') || '[]');
+                console.log('Loaded orders from localStorage:', ordersFromStorage);
+                
+                if (ordersFromStorage.length > 0) {
+                    allOrders = ordersFromStorage;
+                    filteredOrders = [...allOrders];
+                    displayOrders();
+                    
+                    // Update dashboard with current order count
+                    document.getElementById('totalOrders').textContent = allOrders.length;
+                } else {
+                    // Show message that no orders exist
+                    const container = document.getElementById('orders-container');
+                    container.innerHTML = `
+                        <div class="no-data">
+                            <i class="fas fa-shopping-cart" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                            <h3>Chưa có đơn hàng nào</h3>
+                            <p>Khi khách hàng đặt hàng, đơn hàng sẽ hiển thị ở đây.</p>
+                            <button class="btn btn-primary" onclick="loadOrders()">
+                                <i class="fas fa-refresh"></i> Tải lại
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Update dashboard
+                    document.getElementById('totalOrders').textContent = '0';
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                showError('Lỗi kết nối: ' + error.message);
+            }
+        }
+
+        function displayOrders() {
+            const container = document.getElementById('orders-container');
+            
+            if (filteredOrders.length === 0) {
+                container.innerHTML = '<div class="no-data">Không có đơn hàng nào</div>';
+                return;
+            }
+
+            let html = `
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Khách hàng</th>
+                                <th>Số điện thoại</th>
+                                <th>Email</th>
+                                <th>Ngày đặt</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+           
+    filteredOrders.forEach(order => {
+        // Sửa lại lấy đúng trường dữ liệu
+        const orderDate = new Date(order.orderDate).toLocaleDateString('vi-VN');
+        const totalAmount = formatPrice(order.totalAmount || order.amount || 0);
+        const statusClass = getStatusClass(order.orderStatus);
+        const statusText = getStatusText(order.orderStatus);
+
+             // Sửa lại lấy đúng trường số điện thoại
+        const customerName = order.customerName || order.name || 'Khách hàng';
+        const customerPhone = order.customerPhone || order.phone || 'Chưa có';
+        const customerEmail = order.email || 'Chưa có';
+
+              html += `
+            <tr>
+                <td>#${order.orderId}</td>
+                <td>${customerName}</td>
+                <td>${customerPhone}</td>
+                <td>${customerEmail}</td>
+                <td>${orderDate}</td>
+                <td>${totalAmount}</td>
+                <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-info" onclick="viewOrderDetails(${order.orderId})">
+                        <i class="fas fa-eye"></i> Xem
+                    </button>
+                    <button class="btn btn-sm btn-warning" onclick="updateOrderStatus(${order.orderId})">
+                        <i class="fas fa-edit"></i> Sửa
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function filterOrders() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            if (statusFilter === '') {
+                filteredOrders = [...allOrders];
+            } else {
+                filteredOrders = allOrders.filter(order => order.orderStatus === statusFilter);
+            }
+            
+            displayOrders();
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'PENDING': return 'status-pending';
+                case 'CONFIRMED': return 'status-confirmed';
+                case 'SHIPPED': return 'status-shipped';
+                case 'DELIVERED': return 'status-delivered';
+                case 'CANCELLED': return 'status-cancelled';
+                default: return 'status-pending';
+            }
+        }
+
+        function getStatusText(status) {
+            switch (status) {
+                case 'PENDING': return 'Chờ xử lý';
+                case 'CONFIRMED': return 'Đã xác nhận';
+                case 'SHIPPED': return 'Đã giao hàng';
+                case 'DELIVERED': return 'Đã giao';
+                case 'CANCELLED': return 'Đã hủy';
+                default: return 'Chờ xử lý';
+            }
+        }
+
+        function viewOrderDetails(orderId) {
+            const order = allOrders.find(o => o.orderId === orderId);
+            if (order) {
+                const customerName = order.customerName || 'Chưa có';
+                const customerPhone = order.customerPhone || 'Chưa có';
+                const customerAddress = order.customerAddress || 'Chưa có';
+                const customerCity = order.customerCity || 'Chưa có';
+                const customerDistrict = order.customerDistrict || 'Chưa có';
+                const paymentMethod = order.paymentMethod || 'Chưa có';
+                const orderNotes = order.orderNotes || 'Không có ghi chú';
+                
+                let details = `Chi tiết đơn hàng #${orderId}\n\n`;
+                details += `THÔNG TIN KHÁCH HÀNG:\n`;
+                details += `• Họ tên: ${customerName}\n`;
+                details += `• Số điện thoại: ${customerPhone}\n`;
+                details += `• Email: ${order.email || 'Chưa có'}\n`;
+                details += `• Địa chỉ: ${customerAddress}\n`;
+                details += `• Tỉnh/TP: ${customerCity}\n`;
+                details += `• Quận/Huyện: ${customerDistrict}\n\n`;
+                details += `THÔNG TIN ĐƠN HÀNG:\n`;
+                details += `• Tổng tiền: ${formatPrice(order.totalAmount)}\n`;
+                details += `• Phương thức thanh toán: ${paymentMethod}\n`;
+                details += `• Trạng thái: ${getStatusText(order.orderStatus)}\n`;
+                details += `• Ngày đặt: ${new Date(order.orderDate).toLocaleString('vi-VN')}\n`;
+                details += `• Ghi chú: ${orderNotes}`;
+                
+                alert(details);
+            }
+        }
+
+        function updateOrderStatus(orderId) {
+            const order = allOrders.find(o => o.orderId === orderId);
+            if (!order) return;
+            
+            // Create status update modal
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Cập nhật trạng thái đơn hàng #${orderId}</h3>
+                        <span class="close" onclick="this.closest('.modal').remove()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Khách hàng: ${order.customerName || order.email || 'Khách hàng'}</label>
+                        </div>
+                        <div class="form-group">
+                            <label>Trạng thái hiện tại: <span class="status-badge ${getStatusClass(order.orderStatus)}">${getStatusText(order.orderStatus)}</span></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="newStatus">Trạng thái mới:</label>
+                            <select id="newStatus" class="form-control">
+                                <option value="PENDING" ${order.orderStatus === 'PENDING' ? 'selected' : ''}>Chờ xử lý</option>
+                                <option value="CONFIRMED" ${order.orderStatus === 'CONFIRMED' ? 'selected' : ''}>Đã xác nhận</option>
+                                <option value="SHIPPED" ${order.orderStatus === 'SHIPPED' ? 'selected' : ''}>Đã giao hàng</option>
+                                <option value="DELIVERED" ${order.orderStatus === 'DELIVERED' ? 'selected' : ''}>Đã nhận hàng</option>
+                                <option value="CANCELLED" ${order.orderStatus === 'CANCELLED' ? 'selected' : ''}>Đã hủy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="this.closest('.modal').remove()">Hủy</button>
+                        <button type="button" class="btn btn-primary" onclick="confirmStatusUpdate(${orderId})">Cập nhật</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function confirmStatusUpdate(orderId) {
+            const newStatus = document.getElementById('newStatus').value;
+            if (newStatus) {
+                updateOrderStatusAPI(orderId, newStatus);
+                // Remove modal
+                document.querySelector('.modal').remove();
+            }
+        }
+
+        async function updateOrderStatusAPI(orderId, status) {
+            try {
+                const response = await fetch(`/api/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: status })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    alert('Cập nhật trạng thái đơn hàng thành công!');
+                    loadOrders();
+                    // Refresh dashboard to update order count
+                    refreshDashboard();
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            } catch (error) {
+                alert('Lỗi kết nối: ' + error.message);
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeProductModal();
+            }
+        }
+    </script>
+</body>
+</html>

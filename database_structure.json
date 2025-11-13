@@ -1,0 +1,517 @@
+﻿{
+    "tables":  [
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "address_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "building_name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "city",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "country",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "pincode",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "state",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "street",
+                                           "type":  "VARCHAR"
+                                       }
+                                   ],
+                       "name":  "addresses"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "description",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "image",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  1,
+                                           "nullable":  "YES",
+                                           "name":  "is_active",
+                                           "type":  "BIT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "title",
+                                           "type":  "VARCHAR"
+                                       }
+                                   ],
+                       "name":  "banners"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "brand_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "brand_name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "image",
+                                           "type":  "VARCHAR"
+                                       }
+                                   ],
+                       "name":  "brands"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "cart_item_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "NO",
+                                           "name":  "discount",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "NO",
+                                           "name":  "product_price",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  10,
+                                           "nullable":  "YES",
+                                           "name":  "quantity",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "cart_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "product_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "cart_items"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "cart_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "YES",
+                                           "name":  "total_price",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "user_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "carts"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "category_name",
+                                           "type":  "VARCHAR"
+                                       }
+                                   ],
+                       "name":  "categories"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "order_item_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "NO",
+                                           "name":  "discount",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "NO",
+                                           "name":  "ordered_product_price",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  10,
+                                           "nullable":  "YES",
+                                           "name":  "quantity",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "order_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "product_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "order_items"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "order_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "email",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  10,
+                                           "nullable":  "YES",
+                                           "name":  "order_date",
+                                           "type":  "DATE"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "order_status",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "YES",
+                                           "name":  "total_amount",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "payment_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "orders"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "payment_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "payment_method",
+                                           "type":  "VARCHAR"
+                                       }
+                                   ],
+                       "name":  "payments"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  10,
+                                           "nullable":  "NO",
+                                           "name":  "id",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "size":  1000,
+                                           "nullable":  "YES",
+                                           "name":  "description",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "YES",
+                                           "name":  "price",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  10,
+                                           "nullable":  "YES",
+                                           "name":  "quantity",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "category_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "product"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "description",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "YES",
+                                           "name":  "price",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  10,
+                                           "nullable":  "YES",
+                                           "name":  "quantity",
+                                           "type":  "INT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "category_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "product_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "NO",
+                                           "name":  "discount",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "image",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "product_name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  22,
+                                           "nullable":  "NO",
+                                           "name":  "special_price",
+                                           "type":  "DOUBLE"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "brand_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "products"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "YES",
+                                           "name":  "next_val",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "products_seq"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "role_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "role_name",
+                                           "type":  "VARCHAR"
+                                       }
+                                   ],
+                       "name":  "roles"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "user_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "address_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "user_address"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "user_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "role_id",
+                                           "type":  "BIGINT"
+                                       }
+                                   ],
+                       "name":  "user_role"
+                   },
+                   {
+                       "columns":  [
+                                       {
+                                           "size":  19,
+                                           "nullable":  "NO",
+                                           "name":  "user_id",
+                                           "type":  "BIGINT"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "NO",
+                                           "name":  "email",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  20,
+                                           "nullable":  "YES",
+                                           "name":  "first_name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  20,
+                                           "nullable":  "YES",
+                                           "name":  "last_name",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  10,
+                                           "nullable":  "YES",
+                                           "name":  "mobile_number",
+                                           "type":  "VARCHAR"
+                                       },
+                                       {
+                                           "size":  255,
+                                           "nullable":  "YES",
+                                           "name":  "password",
+                                           "type":  "VARCHAR"
+                                       }
+                                   ],
+                       "name":  "users"
+                   }
+               ],
+    "status":  "success"
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm - Fashion Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #e3f2fd; color: #333; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    header { background: linear-gradient(135deg, #1976d2, #42a5f5); color: #fff; padding: 1rem 0; box-shadow: 0 4px 20px rgba(25,118,210,0.3); }
+    .header-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.8rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .nav { display: flex; gap: 2rem; }
+    .nav a { color: #fff; text-decoration: none; font-weight: 500; }
+
+    main { padding: 2rem 0; }
+    .detail { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .image-wrap { width: 100%; aspect-ratio: 1/1; background: #f0f0f0; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .info h1 { font-size: 2rem; margin-bottom: .5rem; }
+    .desc { color: #666; margin: .5rem 0 1rem; }
+    .price { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 1.5rem; }
+    .current { font-size: 1.8rem; font-weight: 800; color: #e74c3c; }
+    .original { color: #999; text-decoration: line-through; }
+    .discount { background: #e74c3c; color: #fff; padding: .2rem .6rem; border-radius: 10px; font-weight: 700; font-size: .9rem; }
+
+    /* ✅ SIZE CHỌN */
+    .sizes { margin: 1.5rem 0; }
+    .sizes h3 { font-size: 1rem; color: #1976d2; margin-bottom: .5rem; }
+    .size-options { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .size-btn {
+      border: 2px solid #1976d2; color: #1976d2; padding: .4rem 1rem;
+      border-radius: 8px; cursor: pointer; font-weight: 600; transition: all .2s;
+    }
+    .size-btn.selected { background: #1976d2; color: #fff; }
+
+    .actions { display: flex; gap: 1rem; margin-top: 1rem; }
+    .btn { padding: .9rem 1.4rem; border-radius: 10px; border: none; cursor: pointer; font-weight: 700; }
+    .btn-primary { background: #1976d2; color: #fff; transition: all 0.3s; }
+    .btn-primary:hover { background: #42a5f5; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(25,118,210,0.3); }
+    .btn-outline { background: #fff; border: 2px solid #1976d2; color: #1976d2; transition: all 0.3s; }
+    .btn-outline:hover { background: #1976d2; color: #fff; }
+    .meta { margin-top: 1.5rem; color: #555; font-size: .95rem; }
+    @media (max-width: 900px) { .detail { grid-template-columns: 1fr; } }
+    .cart-badge {
+      display:inline-block;
+      min-width: 22px;
+      height:22px;
+      line-height: 22px;
+      border-radius:50%;
+      background: #e74c3c;
+      color: #fff;
+      font-size: .97rem;
+      font-weight: bold;
+      text-align:center;
+      position: relative;
+      top: -2px;
+      left:4px;
+      box-shadow:0 2px 7px rgba(80,0,0,0.13);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><i class="fas fa-tshirt"></i> Fashion Store</a>
+        <nav class="nav">
+          <a href="index.html">Trang chủ</a>
+          <a href="products.html">Tất cả sản phẩm</a>
+          <a href="cart.html" id="cart-link">Giỏ hàng</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="content">
+      <div class="detail">
+        <div class="image-wrap" id="image">
+          <i class="fas fa-tshirt" style="font-size:4rem;color:#ccc"></i>
+        </div>
+        <div class="info">
+          <h1 id="name">Đang tải...</h1>
+          <p class="desc" id="desc"></p>
+          <div class="price">
+            <span class="current" id="price">0 ₫</span>
+            <span class="original" id="original"></span>
+            <span class="discount" id="discount" style="display:none"></span>
+          </div>
+
+          <!-- ✅ SIZE SELECTOR -->
+          <div class="sizes" id="sizes">
+            <h3>Chọn kích cỡ:</h3>
+            <div class="size-options">
+              <div class="size-btn" onclick="selectSize(this, 'S')">S</div>
+              <div class="size-btn" onclick="selectSize(this, 'M')">M</div>
+              <div class="size-btn" onclick="selectSize(this, 'L')">L</div>
+              <div class="size-btn" onclick="selectSize(this, 'XL')">XL</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="addCart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+            <button class="btn btn-outline" onclick="window.history.back()">Quay lại</button>
+          </div>
+
+          <div class="meta" id="meta"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let selectedSize = null;
+
+    function selectSize(el, size) {
+      document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedSize = size;
+    }
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price || 0);
+    }
+
+    function getParam(name) {
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+
+    async function loadDetail() {
+      const id = getParam('id');
+      if (!id) {
+        document.getElementById('content').innerHTML = '<p>Không tìm thấy sản phẩm.</p>';
+        return;
+      }
+      try {
+        const res = await fetch(`/api/products/${id}`);
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message || 'Lỗi tải sản phẩm');
+        const p = data.data;
+
+        document.getElementById('image').innerHTML = p.image
+          ? `<img src="${p.image}" alt="${p.productName}">`
+          : '<i class="fas fa-tshirt" style="font-size:4rem;color:#ccc"></i>';
+        document.getElementById('name').textContent = p.productName || 'Sản phẩm';
+        document.getElementById('desc').textContent = p.description || '';
+        document.getElementById('price').textContent = formatPrice(p.specialPrice || p.price);
+        if (p.price && p.specialPrice && p.price > p.specialPrice)
+          document.getElementById('original').textContent = formatPrice(p.price);
+        if (p.discount) {
+          const d = document.getElementById('discount');
+          d.style.display = 'inline-block';
+          d.textContent = `-${p.discount}%`;
+        }
+        document.getElementById('meta').textContent = `Mã sản phẩm: #${p.productId}`;
+
+        document.getElementById('addCart').onclick = () => addToCart(p);
+      } catch (e) {
+        document.getElementById('content').innerHTML = `<p style="color:#e74c3c">${e.message}</p>`;
+      }
+    }
+
+    function updateCartCount() {
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem('cart')||'[]'); } catch {cart=[];}
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity||1), 0);
+      const cartLink = document.getElementById('cart-link');
+      if (cartLink) {
+        cartLink.innerHTML = `Giỏ hàng${totalItems>0?` <span class='cart-badge'>${totalItems}</span>`:''}`;
+      }
+    }
+
+    function addToCart(product) {
+      if (!selectedSize) {
+        alert('Vui lòng chọn kích cỡ trước khi thêm vào giỏ hàng!');
+        return;
+      }
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const found = cart.find(i => i.productId === product.productId && i.size === selectedSize);
+      if (found) found.quantity += 1;
+      else {
+        cart.push({
+          productId: product.productId,
+          productName: product.productName,
+          price: product.specialPrice || product.price,
+          image: product.image,
+          quantity: 1,
+          size: selectedSize
+        });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      alert(`Đã thêm vào giỏ hàng (size ${selectedSize})!`);
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      loadDetail();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
